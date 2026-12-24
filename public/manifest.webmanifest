@@ -1,0 +1,14 @@
+{
+  "name": "STILLPOINT — El punto quieto",
+  "short_name": "STILLPOINT",
+  "description": "Arcade de precisión temporal. El mundo se detiene. Tú sigues avanzando.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#F4F1EA",
+  "theme_color": "#F4F1EA",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

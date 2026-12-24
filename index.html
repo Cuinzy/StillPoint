@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#E9E4D8" />
+    <meta name="description" content="STILLPOINT — El punto quieto. Arcade de precisión temporal: el mundo se detiene, tú sigues avanzando." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>STILLPOINT — El punto quieto</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="frame">
+        <canvas id="game" role="img" aria-label="Área de juego de Stillpoint. Mantén pulsado para detener el tiempo."></canvas>
+
+        <div id="hud" hidden>
+          <button id="btn-pause" class="icon-btn hud-pause" type="button" aria-label="Pausar" title="Pausar (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+          </button>
+        </div>
+
+        <section id="screen-title" class="screen screen-title" aria-labelledby="logo">
+          <header class="brand">
+            <div class="brand-rule" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h1 id="logo" class="logo" aria-label="Stillpoint">
+              <span aria-hidden="true">STILLP</span><span class="logo-o" aria-hidden="true"><svg viewBox="0 0 40 40">
+                  <circle cx="20" cy="20" r="15.5" class="dial-ring" />
+                  <path class="dial-ticks" d="M20 2.5v4M20 33.5v4M2.5 20h4M33.5 20h4M7.6 7.6l2.1 2.1M30.3 30.3l2.1 2.1M7.6 32.4l2.1-2.1M30.3 9.7l2.1-2.1" />
+                  <path class="dial-hand" d="M20 20 L27 11" />
+                  <circle cx="20" cy="20" r="3.2" class="dial-core" />
+                </svg></span><span aria-hidden="true">INT</span>
+            </h1>
+            <p class="subtitle">El punto quieto</p>
+          </header>
+
+          <nav class="menu" aria-label="Menú principal">
+            <button id="btn-play" class="btn btn-primary" type="button">Jugar</button>
+            <button id="btn-daily" class="btn" type="button">
+              <span>Reto diario</span>
+              <span class="btn-meta" id="daily-meta"></span>
+            </button>
+            <p class="records" id="records"></p>
+          </nav>
+
+          <footer class="toolbar">
+            <button class="icon-btn" type="button" data-action="sound" aria-pressed="true" aria-label="Sonido activado" title="Sonido">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-speaker" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path class="ic-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /><path class="ic-off" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+            </button>
+            <button class="icon-btn" type="button" data-action="motion" aria-pressed="false" aria-label="Movimiento reducido desactivado" title="Movimiento reducido">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path class="ic-motion" d="M3 12h3M18 12h3M12 3v3M12 18v3" /><path class="ic-calm" d="M5 19L19 5" /></svg>
+            </button>
+          </footer>
+          <p class="version" id="version"></p>
+        </section>
+
+        <section id="screen-pause" class="screen screen-pause" hidden aria-labelledby="pause-title">
+          <h2 id="pause-title" class="pause-title">Pausa</h2>
+          <p class="pause-score" id="pause-score"></p>
+          <nav class="menu" aria-label="Pausa">
+            <button id="btn-resume" class="btn btn-primary" type="button">Continuar</button>
+            <button id="btn-restart" class="btn" type="button">Reiniciar</button>
+            <button id="btn-menu" class="btn" type="button">Menú</button>
+          </nav>
+          <footer class="toolbar">
+            <button class="icon-btn" type="button" data-action="sound" aria-pressed="true" aria-label="Sonido activado" title="Sonido">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-speaker" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path class="ic-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /><path class="ic-off" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+            </button>
+            <button class="icon-btn" type="button" data-action="motion" aria-pressed="false" aria-label="Movimiento reducido desactivado" title="Movimiento reducido">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path class="ic-motion" d="M3 12h3M18 12h3M12 3v3M12 18v3" /><path class="ic-calm" d="M5 19L19 5" /></svg>
+            </button>
+          </footer>
+        </section>
+
+        <p id="sr-status" class="sr-only" aria-live="polite"></p>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
